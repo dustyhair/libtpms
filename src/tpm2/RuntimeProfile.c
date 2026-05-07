@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <regex.h>
 #include <limits.h>
+#include <string.h>
 
 #include "Tpm.h"
 #include "tpm_library_intern.h"
@@ -244,13 +245,13 @@ RuntimeProfileDedupStrItems(char *input)
     char exp;
 
     while (true) {
-        comma = index(pos, ',');
+        comma = strchr(pos, ',');
         if (!comma)
             return;
 
         /* temporarily terminate string here */
         *comma = '\0';
-        equals = index(pos, '=');
+        equals = strchr(pos, '=');
         if (equals) {
             *equals = '\0';
             exp = '=';
@@ -275,7 +276,7 @@ RuntimeProfileDedupStrItems(char *input)
                     break;
                 }
                 /* only a prefix matched; continue search after comma */
-                ncomma = index(dup, ',');
+                ncomma = strchr(dup, ',');
                 if (!ncomma)
                     break;
             } else {
